@@ -8,6 +8,14 @@
   "orientation": "portrait",
   "background_color": "#0a0618",
   "theme_color": "#1a1035",
+  "related_applications": [
+    {
+      "platform": "play",
+      "id": "in.astrohand.astrohand_app",
+      "url": "https://play.google.com/store/apps/details?id=in.astrohand.astrohand_app"
+    }
+  ],
+  "prefer_related_applications": true,
   "icons": [
     {
       "src": "/icon-192.png",
