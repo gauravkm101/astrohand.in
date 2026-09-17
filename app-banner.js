@@ -110,9 +110,36 @@
     });
   }
 
+  /* Every click on a Play Store link for this app — the bar, /app.html's
+   * buttons, anything added later — sends one GA4 event, `play_store_click`.
+   * Added 2026-09-17: Google Ads imports that event as the "Outbound click"
+   * conversion, and the ₹14,000 Performance Max credit optimises towards it.
+   * Without it, Google could only see page views and would buy cheap traffic
+   * that never goes near the Play Store.
+   * One capturing listener on document, so it fires once per click no matter
+   * which page or element the link lives in. */
+  function trackPlayClicks() {
+    document.addEventListener('click', function (e) {
+      try {
+        var a = e.target && e.target.closest && e.target.closest('a[href*="play.google.com/store/apps/details?id=in.astrohand"]');
+        if (!a || typeof window.gtag !== 'function') return;
+        window.gtag('event', 'play_store_click', {
+          placement: a.getAttribute('data-play') || (a.classList.contains('ah-ab-cta') ? 'install_bar' : 'link'),
+          page_path: location.pathname,
+          transport_type: 'beacon'
+        });
+      } catch (err) {
+        /* tracking must never block the click */
+      }
+    }, true);
+  }
+
   function start() {
     try {
+      trackPlayClicks();
       if (document.getElementById('ah-app-bar')) return; // never double-inject
+      // /app.html is the install page itself — its own buttons do the job.
+      if (/^\/app(\.html)?\/?$/.test(location.pathname)) return;
       if (alreadyHasIt() || dismissedRecently()) return;
       // Let the page settle first so the bar is never the first thing painted.
       setTimeout(build, 1200);
