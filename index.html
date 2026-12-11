@@ -7082,15 +7082,17 @@ function pujaMonthData(y,mo){
       if(f.solar){ if(f.solar===ds)fests.push({...f,dd}); return; }
       if(f.masa===li.pMasaIdx&&f.p===pk&&f.t===tNum)fests.push({...f,dd,masaName:li.pMasa});
     });
-    // Recurring monthly vrats
+    // Recurring monthly vrats. A tithi longer than a day holds 6 AM on two days
+    // (Amavasya 8-9 Dec 2026); almanacs keep the first day, as the festivals do.
     const t=li.tithi;
-    if(t==='Purnima')vrats.push({dd,ic:'🌕',ti:'Purnima',no:'Full moon · Satyanarayan Puja & fasting'});
-    else if(t==='Amavasya')vrats.push({dd,ic:'🌑',ti:'Amavasya',no:'New moon · Pitru tarpan'});
-    else if(t==='Ekadashi')vrats.push({dd,ic:'🌓',ti:li.paksha+' Ekadashi',no:'Vishnu vrat — fasting day'});
-    else if(t==='Trayodashi')vrats.push({dd,ic:'🔱',ti:'Pradosh Vrat',no:'Evening Shiva worship'});
-    else if(t==='Chaturthi'&&li.paksha==='Krishna')vrats.push({dd,ic:'🐘',ti:'Sankashti Chaturthi',no:'Ganesha vrat · moonrise fast'});
-    else if(t==='Chaturthi'&&li.paksha==='Shukla')vrats.push({dd,ic:'🐘',ti:'Vinayak Chaturthi',no:'Ganesha vrat'});
-    else if(t==='Ashtami'&&li.paksha==='Krishna')vrats.push({dd,ic:'🗡️',ti:'Kalashtami',no:'Bhairav worship'});
+    const vrats_push=v=>{const l=vrats[vrats.length-1]; if(l&&l.dd===dd-1&&l.ti===v.ti)return; vrats.push(v);};
+    if(t==='Purnima')vrats_push({dd,ic:'🌕',ti:'Purnima',no:'Full moon · Satyanarayan Puja & fasting'});
+    else if(t==='Amavasya')vrats_push({dd,ic:'🌑',ti:'Amavasya',no:'New moon · Pitru tarpan'});
+    else if(t==='Ekadashi')vrats_push({dd,ic:'🌓',ti:li.paksha+' Ekadashi',no:'Vishnu vrat — fasting day'});
+    else if(t==='Trayodashi')vrats_push({dd,ic:'🔱',ti:'Pradosh Vrat',no:'Evening Shiva worship'});
+    else if(t==='Chaturthi'&&li.paksha==='Krishna')vrats_push({dd,ic:'🐘',ti:'Sankashti Chaturthi',no:'Ganesha vrat · moonrise fast'});
+    else if(t==='Chaturthi'&&li.paksha==='Shukla')vrats_push({dd,ic:'🐘',ti:'Vinayak Chaturthi',no:'Ganesha vrat'});
+    else if(t==='Ashtami'&&li.paksha==='Krishna')vrats_push({dd,ic:'🗡️',ti:'Kalashtami',no:'Bhairav worship'});
   }
   return {fests,vrats,dim};
 }
@@ -9172,6 +9174,8 @@ function renderPanchMonth(){
       else if(t.includes('Shukla')&&t.includes('Chaturthi')){ic='🐘';ti='Vinayak Chaturthi';no='Ganesha vrat';}
       else if(t.includes('Krishna')&&t.includes('Ashtami')){ic='🗡️';ti='Kalashtami';no='Bhairav worship';}
       else continue;
+      // Same tithi at two sunrises (Amavasya 8-9 Dec 2026): keep the first day.
+      const last=rows[rows.length-1]; if(last&&last.dd===dd-1&&last.ti===ti)continue;
       rows.push({dd,ic,ti,no});
     }
     mel.innerHTML='<div style="font-size:.6rem;color:var(--muted);text-align:center;margin-bottom:10px;">'+monN[mo]+' '+y+' · vrat & parva (New Delhi)</div>'+
