@@ -146,6 +146,7 @@ footer a{color:var(--g2);text-decoration:none;margin-right:12px;}
     'shaadi, partner aur vyapaar', 'achanak badlaav, sehat aur gupt baatein', 'bhagya, dharm, pita aur lambi yatra',
     'career, pad aur maan-samman', 'kamai, labh aur ichha poorti', 'kharcha, videsh, neend aur adhyatm'];
   var PHASE = {12: 'Sade Sati (pehla charan)', 1: 'Sade Sati (beech ka, sabse bhaari charan)', 2: 'Sade Sati (aakhri charan)', 4: 'Dhaiya (Kantak Shani)', 8: 'Dhaiya (Ashtam Shani)'};
+var ORD = ['pehle', 'doosre', 'teesre', 'chauthe', 'paanchve', 'chhathe', 'saatve', 'aathve', 'nauve', 'dasve', 'gyarahve', 'barahve'];
   var MOOD = ['', '', 'Savdhani ka saal', 'Mila-jula saal', 'Shubh saal', 'Bahut shubh saal'];
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var PLAY = 'https://play.google.com/store/apps/details?id=in.astrohand.astrohand_app&referrer=utm_source%3Dastrohand.in%26utm_medium%3Drashifal2027%26utm_campaign%3D';
@@ -202,7 +203,7 @@ footer a{color:var(--g2);text-decoration:none;margin-right:12px;}
       html += '<div class="pl"><h3>' + ICON[p] + ' ' + HINDI[p] + '</h3>';
       r.rows.filter(function (x) { return x.p === p; }).forEach(function (x) {
         html += '<div class="row ' + (x.good ? 'g' : 'w') + '"><span class="d">' + label(x.sp) + '</span><span>' +
-          RASHI[x.sp[0]] + ' me (' + x.h + 'va bhaav). ' + x.text + '.</span></div>';
+          RASHI[x.sp[0]] + ' me, aapke ' + ORD[x.h - 1] + ' bhaav me. ' + x.text + '.</span></div>';
       });
       html += '</div>';
     });
