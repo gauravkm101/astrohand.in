@@ -5777,12 +5777,13 @@ function planetGeocentricLongitude(name,d,sun){
   return lonGeo;
 }
 
-// Precise Lahiri (Chitrapaksha) Ayanamsa — precession-series formula, not the crude
-// linear approximation. T = years (with fraction) from J2000.0.
-// Ay = 23.43661 + (5028.796195 + 2.2108696*T) / 3600   [degrees]
+// Lahiri (Chitrapaksha) ayanamsa: 23°51'25.5" at J2000, precessing ~50.29" a
+// year — the app's formula since 5.5.9. Until 12 Dec 2026 this was
+// 23.43661 + (5028.796195 + 2.21·T)/3600, which never grows with time (~24.84°
+// for every date): 0.6° too much in 2026, so the Sun entered Makar ~15 h early.
 function lahiriAyanamsa(d){
-  const T = d/365.25; // years from J2000.0 (d is days from 2000 Jan 0.0)
-  return 23.43661 + (5028.796195 + 2.2108696*T)/3600;
+  const T = (d - 1.5)/365.25; // years from J2000.0 (d = 1.5 at 2000 Jan 1.5)
+  return 23.85708 + (50.2875*T + 0.000222*T*T)/3600;
 }
 
 // Convert a Gregorian date/time + UTC offset (hours) into Schlyter's day number
@@ -6985,7 +6986,7 @@ function lunarInfoAt(y,mo,dy){
 /* masa: amanta lunar month index · p: 'S' shukla / 'K' krishna · t: tithi number 1-15
    (15 = Purnima in shukla, Amavasya in krishna). solar: fixed-date solar festivals. */
 const FESTIVAL_RULES=[
-  {n:'Makar Sankranti',solar:'01-14',ic:'🪁',s:'Sun enters Capricorn · harvest & til-gud',
+  {n:'Makar Sankranti',solar:'sankranti',ic:'🪁',s:'Sun enters Capricorn · harvest & til-gud',
    sam:['Til (sesame) and gud (jaggery) — laddoo and tilkut','Khichdi ingredients (rice, urad dal) for daan','New clothes, kites','Donation items: blanket, til, ghee']},
   {n:'Vasant Panchami',masa:10,p:'S',t:5,ic:'📚',s:'Saraswati Puja · learning & the arts',
    sam:['Saraswati idol or picture','Yellow flowers and yellow cloth','Books, pen or instrument to place before the Goddess','Boondi/kesar sweets, saffron rice']},
@@ -7057,7 +7058,7 @@ const FESTIVAL_RULES=[
    sam:['Diyas to float on the river','Gangajal, flowers','Til, gud for daan','Fruits and sweets']},
   {n:'Mokshada Ekadashi / Gita Jayanti',masa:8,p:'S',t:11,ic:'📖',s:'The day the Gita was spoken',
    sam:['Bhagavad Gita for paath','Tulsi leaves, flowers','Diya, incense, chandan','Fruits for the vrat']},
-  {n:'Makar Sankranti eve · Lohri',solar:'01-13',ic:'🔥',s:'Bonfire harvest festival (North India)',
+  {n:'Makar Sankranti eve · Lohri',solar:'lohri',ic:'🔥',s:'Bonfire harvest festival (North India)',
    sam:['Firewood for the bonfire','Til, gud, rewri, gajak, popcorn','Peanuts and jaggery','Sarson ka saag & makki di roti (traditional meal)']},
   {n:'Mauni Amavasya',masa:10,p:'K',t:15,ic:'🤫',s:'Silent fast · Magha holy bath',
    sam:['Gangajal / holy river bath','Til, blanket, food for daan','Diya, flowers','Observance of silence (maun)']},
@@ -7067,10 +7068,18 @@ const FESTIVAL_RULES=[
 
 /* Every Ekadashi/Purnima/Amavasya/Pradosh/Sankashti of the month, plus every
    festival rule that lands in it — all from real tithis. */
+/* January day of Makar Sankranti: the first day whose sunset (~5:40 PM IST)
+   finds the Sun in Makar. When the Sun enters at night (15 Jan 2024, 15 Jan
+   2027) the festival is the next day, as almanacs keep it. Same as the app. */
+function makarSankrantiDay(y){
+  for(let dd=12;dd<=16;dd++){ if(Math.floor(computeRealPositions(y,1,dd,17,40,5.5).positions.Sun/30)===9)return dd; }
+  return 14;
+}
 function pujaMonthData(y,mo){
   const dim=new Date(y,mo,0).getDate();
   const fests=[],vrats=[];
   const mm=String(mo).padStart(2,'0');
+  const sank=mo===1?makarSankrantiDay(y):0;
   for(let dd=1;dd<=dim;dd++){
     const li=lunarInfoAt(y,mo,dd);
     if(!li)continue;
@@ -7079,7 +7088,7 @@ function pujaMonthData(y,mo){
     // Solar (fixed-date) festivals
     const ds=mm+'-'+String(dd).padStart(2,'0');
     FESTIVAL_RULES.forEach(f=>{
-      if(f.solar){ if(f.solar===ds)fests.push({...f,dd}); return; }
+      if(f.solar){ if(mo===1&&dd===sank-(f.solar==='lohri'?1:0))fests.push({...f,dd}); return; }
       if(f.masa===li.pMasaIdx&&f.p===pk&&f.t===tNum)fests.push({...f,dd,masaName:li.pMasa});
     });
     // Recurring monthly vrats. A tithi longer than a day holds 6 AM on two days
@@ -8590,7 +8599,7 @@ const GMAX=[1,2,3,4,5,6,7,8]; // Gana is 6, not 5 — the old list summed to 35
    swap birthdays and get a nonsense score. These are the standard published
    Ashtakoota tables, applied to the real Moon nakshatra and Moon sign.
    Mirrors lib/main.dart in the app so both give identical results. */
-const _GANA='DDMRMDMDRRMMDRMDRRMDMDRRMDM';           // Deva / Manushya / Rakshasa
+const _GANA='DMRMDMDDRRMMDRDRDRRMMDRRMMD'; // Ashwini Deva, Bharani Manushya, Krittika Rakshasa … Revati Deva (was a wrong order until 11 Dec 2026)           // Deva / Manushya / Rakshasa
 const _NADI='AMNNMAAMNNMAAMNNMAAMNNMAAMN';           // Adi / Madhya / Antya
 const _VARNA_RANK=[3,2,1,4,3,2,1,4,3,2,1,4];         // by Moon sign
 const _VARNA_NAME={4:'Brahmin',3:'Kshatriya',2:'Vaishya',1:'Shudra'};
