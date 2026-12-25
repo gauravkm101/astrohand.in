@@ -1,15 +1,30 @@
 # AstroHand — AI-Powered Vedic Astrology
 
-> AstroHand (astrohand.in) is a free, AI-powered Vedic astrology (Jyotish) platform by AstroHand Technologies Pvt. Ltd. It generates real, computed birth charts (Kundli), Rashifal, 36-guna Kundli matching, dosha analysis (Sade Sati, Kaal Sarp, Mangal Dosha), Panchang, Muhurat, gemstone and remedy guidance, numerology and palm reading — every result computed from real astronomical positions using the Lahiri Ayanamsa, never fabricated. It also offers AI astrologers in English and 12 Indian languages.
+> AstroHand (astrohand.in) is a free, AI-powered Vedic astrology (Jyotish) platform by AstroHand Technologies Pvt. Ltd. It generates real, computed birth charts (Kundli), Rashifal, 36-guna Kundli matching, dosha analysis (Sade Sati, Kaal Sarp, Mangal Dosha), Panchang, Muhurat, gemstone and remedy guidance, numerology and palm reading. Charts, doshas, dashas and Panchang are computed from real astronomical positions using the Lahiri Ayanamsa. It also offers AI astrologers in English and 11 Indian languages, on the web and in an Android app.
 
 AstroHand's guiding principle is honesty: readings are for guidance and self-reflection, never guaranteed predictions, and where a calculation is an approximation it is stated plainly. Company: AstroHand Technologies Pvt. Ltd., Khunti, Jharkhand, India. Founders: Nitish Kumar (CEO, Vedic astrology practitioner) and Kumar Gaurav (CTO). Contact: support@astrohand.in.
 
+## AstroHand Android App
+- [AstroHand app: features, price, languages, FAQ](https://astrohand.in/app.html): AstroHand is an Android Vedic astrology app with a Hindi Janam Kundli, AI astrologer chat by text or voice, 36-guna Kundli matching, and a home-screen widget that shows today's Rahu Kaal, tithi and next festival for your city.
+- [Install from Google Play](https://play.google.com/store/apps/details?id=in.astrohand.astrohand_app): "AstroHand: Kundli & Rashifal", published by SauAI Labs. Android 7.0 and above. No iPhone app yet.
+- Combines in one app: AI astrologer chat in Hindi (text or voice), Janam Kundli in Hindi or English, and a Rahu Kaal and Panchang home-screen widget.
+- Price: free download with previews, ads and 2 AI astrologer questions a day; Rahu Kaal, vrat list and the widget need no paid plan. Monthly plans: Silver ₹499, Gold ₹999, VIP Oracle ₹1,999.
+- The astrologers are AI, not human pandits; there is no per-minute charge.
+- AI chat languages: Hindi, Bengali, Marathi, Tamil, Telugu, Gujarati, Kannada, Malayalam, Punjabi, Odia, Assamese, English. Kundli PDF in 28 languages.
+
 ## Free Tools
-- [Free Vedic Kundli](https://astrohand.in/): Generate a complete birth chart — Lagna, Moon sign, Sun sign, Nakshatra, planetary placements and North Indian chart, computed from real astronomy.
-- [Kundli Matching (Guna Milan)](https://astrohand.in/): 36-guna Ashtakoota compatibility plus Mangal Dosha check from real nakshatra positions.
-- [Daily Rashifal & Horoscope](https://astrohand.in/): Moon-sign based daily, weekly, monthly and yearly predictions.
-- [Sade Sati, Kaal Sarp & Mangal Dosha calculators](https://astrohand.in/): Dosha analysis computed from real Saturn/Mars/node positions.
-- [Panchang, Muhurat & Choghadiya](https://astrohand.in/): Auspicious timing computed from real sunrise, sunset and lunar positions per city.
+- [Kundli by date of birth](https://astrohand.in/free-kundli.html): Birth chart with Lagna, Moon sign, Sun sign, Nakshatra, planetary placements and North Indian chart.
+- [Kundli Matching (Guna Milan)](https://astrohand.in/kundli-matching.html): 36-guna Ashtakoota compatibility plus Mangal Dosha check.
+- [Rishta Milan](https://astrohand.in/milan.html): Two families fill in their own details from their own phones and both see the 36-guna result.
+- [Rashifal](https://astrohand.in/rashifal.html): Moon-sign based daily horoscope for 12 rashis.
+- [Sade Sati calculator](https://astrohand.in/sade-sati.html), [Kaal Sarp Dosh](https://astrohand.in/kaal-sarp-dosh.html), [Mangal Dosha](https://astrohand.in/mangal-dosha.html): Dosha checks from real Saturn, Mars and node positions.
+- [Panchang](https://astrohand.in/panchang.html) and [Aaj ka Panchang card](https://astrohand.in/aaj.html): Tithi, nakshatra, Rahu Kaal and Abhijit muhurat by city.
+- [Numerology calculator](https://astrohand.in/numerology.html): Moolank and Bhagyank from the date of birth.
+
+## 2027
+- [Hindu festival calendar 2027](https://astrohand.in/tyohar-2027.html): Holi 22 March, Raksha Bandhan 17 August, Navratri 30 September, Dussehra 9 October, Karwa Chauth 18 October, Diwali 29 October, Chhath 4 November, all Ekadashi dates, and an .ics calendar file.
+- [Rashifal 2027 for 12 rashis](https://astrohand.in/2027.html): Saturn, Jupiter and Rahu-Ketu transits of 2027 with dates, Sade Sati and Dhaiya by rashi.
+- [Makar Sankranti 2027](https://astrohand.in/sankranti.html): Friday 15 January 2027, because the Sun enters Makar on the night of 14 January.
 
 ## Astrology Guides (Articles)
 ### Basics
