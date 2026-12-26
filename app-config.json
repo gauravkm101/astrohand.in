@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "update": "optional",
+  "home": [
+    {
+      "id": "rashi27-a",
+      "icon": "🎆",
+      "title": "Rashifal 2027 · NAYA",
+      "text": "Shani, Guru aur Rahu-Ketu aapki rashi par kya karenge",
+      "open": "/rashifal-2027",
+      "from": "2026-12-26",
+      "until": "2027-01-10",
+      "weight": 1
+    },
+    {
+      "id": "rashi27-b",
+      "icon": "📅",
+      "title": "Aapki rashi ka 2027, tareekh ke saath",
+      "text": "Kaunsa graha kab badlega, accha samay kaunsa",
+      "open": "/rashifal-2027",
+      "from": "2026-12-26",
+      "until": "2027-01-10",
+      "weight": 1
+    },
+    {
+      "id": "sankranti27",
+      "icon": "🪁",
+      "title": "Makar Sankranti: Shukravar, 15 January",
+      "text": "Aane wale vrat aur tyohar ki tareekhein dekhein",
+      "open": "/vrat",
+      "from": "2027-01-11",
+      "until": "2027-01-15",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "in.astrohand.astrohand_app",
+      "sha256_cert_fingerprints": [
+        "73:1F:D5:BF:98:AB:00:2D:B8:09:6F:10:8D:6D:AD:19:8E:BE:2B:96:7D:77:5A:72:7E:7E:94:9C:D3:BA:6C:B4",
+        "EE:89:00:8D:3E:E5:D1:32:2B:90:2E:35:4F:04:ED:C5:64:E9:ED:C3:08:B7:22:3F:48:24:06:4D:9D:9B:1C:2B",
+        "42:60:68:CB:9D:FA:83:18:BE:52:0D:FD:C6:95:C8:EB:25:BB:71:82:73:D7:13:52:E2:28:24:3A:63:9C:D5:5E"
+      ]
+    }
+  }
+]
